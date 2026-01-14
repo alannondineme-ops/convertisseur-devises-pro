@@ -1,0 +1,336 @@
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>OdiDevise+ - Convertisseur de devises</title>
+
+    <!-- Icônes Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+    <!-- Notre feuille de style -->
+    <link rel="stylesheet" href="styles.css">
+</head>
+
+<body>
+    <!-- Fond sombre quand le menu mobile est ouvert -->
+    <div class="overlay" id="overlay"></div>
+
+    <!-- Bouton menu hamburger (visible seulement sur mobile) -->
+    <button class="menu-toggle" id="menu-toggle">
+        <i class="fas fa-bars"></i>
+        <i class="fas fa-times"></i>
+    </button>
+
+    <!-- Menu mobile (glisse depuis la droite) -->
+    <aside class="mobile-menu" id="mobile-menu">
+        <nav>
+            <a href="#" class="nav-link active" data-page="convertisseur">
+                <i class="fas fa-exchange-alt"></i>
+                <span>Convertisseur</span>
+            </a>
+            <a href="#" class="nav-link" data-page="historique">
+                <i class="fas fa-history"></i>
+                <span>Historique</span>
+            </a>
+            <a href="#" class="nav-link" data-page="statistiques">
+                <i class="fas fa-chart-line"></i>
+                <span>Statistiques</span>
+            </a>
+            <a href="#" class="nav-link" data-page="about">
+                <i class="fas fa-info-circle"></i>
+                <span>À propos</span>
+            </a>
+        </nav>
+    </aside>
+
+    <!-- Barre de navigation en haut -->
+    <header class="navbar">
+        <div class="logo">
+            <i class="fas fa-coins"></i>
+            <span>OdiDevise+</span>
+        </div>
+        <nav class="navbar__nav">
+            <a href="#" class="nav-link active" data-page="convertisseur">
+                <i class="fas fa-exchange-alt"></i>
+                <span>Convertisseur</span>
+            </a>
+            <a href="#" class="nav-link" data-page="historique">
+                <i class="fas fa-history"></i>
+                <span>Historique</span>
+            </a>
+            <a href="#" class="nav-link" data-page="statistiques">
+                <i class="fas fa-chart-line"></i>
+                <span>Statistiques</span>
+            </a>
+            <a href="#" class="nav-link" data-page="about">
+                <i class="fas fa-info-circle"></i>
+                <span>À propos</span>
+            </a>
+        </nav>
+    </header>
+
+    <!-- Zone pour afficher les notifications -->
+    <div class="toast-container" id="toast-container"></div>
+
+    <!-- PAGE PRINCIPALE -->
+    <main>
+        <!-- PAGE 1 : CONVERTISSEUR -->
+        <section class="page active" id="page-convertisseur">
+            <div class="page-header">
+                <h1 class="page-title">
+                    <i class="fas fa-money-bill-wave"></i>
+                    <span>Convertisseur de devises</span>
+                </h1>
+                <p class="page-subtitle">Le change sans complication - Taux en temps réel</p>
+            </div>
+
+            <div class="converter-box">
+                <!-- Affichage du taux (caché par défaut) -->
+                <div class="rate-display" id="rate-display">
+                    <h3>
+                        <i class="fas fa-chart-line"></i>
+                        <span>Taux de change actuel</span>
+                    </h3>
+                    <div class="rate-value" id="rate-value"></div>
+                </div>
+
+                <!-- Formulaire de conversion -->
+                <form id="converter-form">
+                    <div class="form-row">
+                        <!-- Montant -->
+                        <input type="number" id="amount" value="1" min="0.01" step="0.01" placeholder="Montant">
+
+                        <!-- Devise source -->
+                        <select id="currency-from">
+                            <option value="EUR">EUR - Euro</option>
+                            <option value="USD">USD - Dollar US</option>
+                            <option value="XAF">XAF - Franc CFA</option>
+                            <option value="GBP">GBP - Livre Sterling</option>
+                            <option value="JPY">JPY - Yen Japonais</option>
+                            <option value="CAD">CAD - Dollar Canadien</option>
+                            <option value="CHF">CHF - Franc Suisse</option>
+                            <option value="CNY">CNY - Yuan Chinois</option>
+                            <option value="AUD">AUD - Dollar Australien</option>
+                            <option value="INR">INR - Roupie Indienne</option>
+                        </select>
+
+                        <!-- Bouton d'échange -->
+                        <button type="button" id="swap-btn" title="Échanger les devises">
+                            <i class="fas fa-exchange-alt"></i>
+                        </button>
+
+                        <!-- Devise cible -->
+                        <select id="currency-to">
+                            <option value="USD">USD - Dollar US</option>
+                            <option value="EUR">EUR - Euro</option>
+                            <option value="XAF">XAF - Franc CFA</option>
+                            <option value="GBP">GBP - Livre Sterling</option>
+                            <option value="JPY">JPY - Yen Japonais</option>
+                            <option value="CAD">CAD - Dollar Canadien</option>
+                            <option value="CHF">CHF - Franc Suisse</option>
+                            <option value="CNY">CNY - Yuan Chinois</option>
+                            <option value="AUD">AUD - Dollar Australien</option>
+                            <option value="INR">INR - Roupie Indienne</option>
+                        </select>
+                    </div>
+
+                    <!-- Zone de résultat -->
+                    <div id="result" class="result"></div>
+
+                    <!-- Animation de chargement -->
+                    <div class="loading" id="loading">
+                        <i class="fas fa-circle-notch"></i>
+                    </div>
+
+                    <!-- Bouton de conversion -->
+                    <button type="submit" id="convert-btn" class="btn btn-primary">
+                        <i class="fas fa-magic"></i>
+                        <span>Convertir maintenant</span>
+                    </button>
+                </form>
+            </div>
+        </section>
+
+        <!-- PAGE 2 : HISTORIQUE -->
+        <section class="page" id="page-historique">
+            <div class="page-header">
+                <h2 class="page-title">
+                    <i class="fas fa-history"></i>
+                    <span>Historique des conversions</span>
+                </h2>
+            </div>
+
+            <!-- Barre de recherche -->
+            <div class="search-box">
+                <i class="fas fa-search"></i>
+                <input type="search" id="search-history" placeholder="Rechercher dans l'historique...">
+            </div>
+
+            <!-- Boutons d'action -->
+            <div class="action-buttons">
+                <button class="btn btn-danger" id="clear-all-btn">
+                    <i class="fas fa-trash-alt"></i>
+                    <span>Tout effacer</span>
+                </button>
+                <button class="btn btn-success" id="export-btn">
+                    <i class="fas fa-file-download"></i>
+                    <span>Exporter en CSV</span>
+                </button>
+            </div>
+
+            <!-- Liste de l'historique -->
+            <ul class="history-list" id="history-list">
+                <li class="empty-message">Aucune conversion effectuée pour le moment</li>
+            </ul>
+        </section>
+
+        <!-- PAGE 3 : STATISTIQUES -->
+        <section class="page" id="page-statistiques">
+            <div class="page-header">
+                <h2 class="page-title">
+                    <i class="fas fa-chart-bar"></i>
+                    <span>Statistiques d'utilisation</span>
+                </h2>
+                <p class="page-subtitle">Découvrez vos habitudes de conversion</p>
+            </div>
+
+            <div class="stats-grid">
+                <!-- Carte 1 -->
+                <div class="stat-card">
+                    <h3>
+                        <i class="fas fa-calculator"></i>
+                        <span>Total des conversions</span>
+                    </h3>
+                    <div class="stat-value" id="stat-total">0</div>
+                    <div class="stat-label">conversions effectuées</div>
+                </div>
+
+                <!-- Carte 2 -->
+                <div class="stat-card">
+                    <h3>
+                        <i class="fas fa-star"></i>
+                        <span>Devise favorite</span>
+                    </h3>
+                    <div class="stat-value" id="stat-favorite">-</div>
+                    <div class="stat-label">devise la plus convertie</div>
+                </div>
+
+                <!-- Carte 3 -->
+                <div class="stat-card">
+                    <h3>
+                        <i class="fas fa-wallet"></i>
+                        <span>Volume total</span>
+                    </h3>
+                    <div class="stat-value" id="stat-volume">0</div>
+                    <div class="stat-label">montant total converti</div>
+                </div>
+
+                <!-- Carte 4 -->
+                <div class="stat-card">
+                    <h3>
+                        <i class="fas fa-clock"></i>
+                        <span>Dernière activité</span>
+                    </h3>
+                    <div class="stat-value stat-small" id="stat-last">-</div>
+                    <div class="stat-label">dernière conversion</div>
+                </div>
+            </div>
+        </section>
+
+        <!-- PAGE 4 : À PROPOS -->
+        <section class="page" id="page-about">
+            <div class="page-header">
+                <h2 class="page-title">
+                    <i class="fas fa-info-circle"></i>
+                    <span>À propos d'OdiDevise+</span>
+                </h2>
+            </div>
+
+            <div class="about-text">
+                <p>
+                    OdiDevise+ est un convertisseur de devises moderne et complet qui vous permet de convertir
+                    instantanément plus de 10 devises internationales avec des taux de change en temps réel.
+                </p>
+                <p>
+                    Notre application utilise une API fiable pour vous garantir les taux les plus précis du marché.
+                    Tous vos historiques sont sauvegardés localement sur votre appareil.
+                </p>
+            </div>
+
+            <div class="features-grid">
+                <div class="feature-card">
+                    <h3>
+                        <i class="fas fa-bolt"></i>
+                        <span>Conversion instantanée</span>
+                    </h3>
+                    <p>Obtenez vos résultats en quelques millisecondes avec des taux mis à jour en temps réel.</p>
+                </div>
+
+                <div class="feature-card">
+                    <h3>
+                        <i class="fas fa-mobile-alt"></i>
+                        <span>100% Responsive</span>
+                    </h3>
+                    <p>Utilisez OdiDevise+ sur tous vos appareils : ordinateur, tablette ou smartphone.</p>
+                </div>
+
+                <div class="feature-card">
+                    <h3>
+                        <i class="fas fa-database"></i>
+                        <span>Historique complet</span>
+                    </h3>
+                    <p>Consultez et gérez toutes vos conversions passées avec recherche et export CSV.</p>
+                </div>
+
+                <div class="feature-card">
+                    <h3>
+                        <i class="fas fa-chart-pie"></i>
+                        <span>Statistiques détaillées</span>
+                    </h3>
+                    <p>Analysez vos habitudes de conversion avec des statistiques visuelles et claires.</p>
+                </div>
+
+                <div class="feature-card">
+                    <h3>
+                        <i class="fas fa-paint-brush"></i>
+                        <span>Interface moderne</span>
+                    </h3>
+                    <p>Profitez d'une interface élégante avec des animations fluides et intuitives.</p>
+                </div>
+
+                <div class="feature-card">
+                    <h3>
+                        <i class="fas fa-shield-alt"></i>
+                        <span>Sécurisé & Privé</span>
+                    </h3>
+                    <p>Vos données restent sur votre appareil. Nous ne collectons aucune information personnelle.</p>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Pied de page -->
+    <footer class="footer">
+        <p>
+            <strong><i class="fas fa-coins"></i> OdiDevise+</strong> -
+            Votre convertisseur de devises de confiance
+        </p>
+        <p>
+            <i class="far fa-copyright"></i> 2025 - Tous droits réservés |
+            Développé avec <i class="fas fa-heart" style="color: #e74c3c;"></i>
+        </p>
+        <p>
+            Taux fournis par
+            <a href="https://exchangerate-api.com" target="_blank">
+                <i class="fas fa-link"></i> ExchangeRate-API
+            </a>
+        </p>
+    </footer>
+
+    <!-- Notre script JavaScript -->
+    <script src="app.js"></script>
+</body>
+
+</html>

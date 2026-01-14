@@ -1,0 +1,917 @@
+/* ===================================
+   RÉINITIALISATION DE BASE
+   On enlève les marges par défaut
+=================================== */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+/* ===================================
+   CORPS DE LA PAGE
+   Couleur de fond et police
+=================================== */
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    min-height: 100vh;
+    color: #212529;
+}
+
+/* ===================================
+   OVERLAY (fond sombre du menu mobile)
+=================================== */
+.overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.5);
+    backdrop-filter: blur(5px);
+    z-index: 999;
+    opacity: 0;
+    visibility: hidden;
+    transition: 0.3s;
+}
+
+/* Quand le menu est ouvert */
+.overlay.active {
+    opacity: 1;
+    visibility: visible;
+}
+
+/* ===================================
+   BOUTON MENU HAMBURGER (mobile)
+   Caché sur grand écran
+=================================== */
+.menu-toggle {
+    display: none;
+    /* Caché par défaut */
+    position: fixed;
+    top: 20px;
+    right: 20px;
+    z-index: 1001;
+    background: white;
+    border: none;
+    border-radius: 8px;
+    padding: 12px 15px;
+    cursor: pointer;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+    font-size: 20px;
+    color: #0a1f44;
+}
+
+/* Animation au survol */
+.menu-toggle:hover {
+    transform: scale(1.1);
+}
+
+/* Icône croix cachée par défaut */
+.menu-toggle .fa-times {
+    display: none;
+}
+
+/* Quand le menu est actif, on échange les icônes */
+.menu-toggle.active .fa-bars {
+    display: none;
+}
+
+.menu-toggle.active .fa-times {
+    display: inline-block;
+}
+
+/* ===================================
+   MENU MOBILE
+   Glisse depuis la droite
+=================================== */
+.mobile-menu {
+    position: fixed;
+    top: 0;
+    right: -280px;
+    /* Caché à droite */
+    width: 280px;
+    height: 100vh;
+    background: linear-gradient(180deg, #0a1f44 0%, #102e6e 100%);
+    box-shadow: -5px 0 20px rgba(0, 0, 0, 0.3);
+    z-index: 1000;
+    padding-top: 80px;
+    transition: right 0.4s;
+    overflow-y: auto;
+}
+
+/* Quand actif, il glisse à l'écran */
+.mobile-menu.active {
+    right: 0;
+}
+
+/* Navigation dans le menu mobile */
+.mobile-menu nav {
+    display: flex;
+    flex-direction: column;
+    padding: 20px;
+    gap: 10px;
+}
+
+/* Liens du menu mobile */
+.mobile-menu .nav-link {
+    color: white;
+    text-decoration: none;
+    padding: 18px 20px;
+    border-radius: 10px;
+    font-weight: 600;
+    background: rgba(255, 255, 255, 0.05);
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    transition: 0.3s;
+}
+
+.mobile-menu .nav-link:hover {
+    background: rgba(255, 255, 255, 0.15);
+    transform: translateX(10px);
+}
+
+.mobile-menu .nav-link.active {
+    background: linear-gradient(45deg, #0ea5e9, #22c55e);
+    box-shadow: 0 4px 15px rgba(14, 165, 233, 0.4);
+}
+
+/* ===================================
+   BARRE DE NAVIGATION (en haut)
+=================================== */
+.navbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 20px 50px;
+    background: rgba(10, 31, 68, 0.95);
+    backdrop-filter: blur(10px);
+    color: white;
+    box-shadow: 0 5px 20px rgba(0, 0, 0, 0.3);
+    position: sticky;
+    top: 0;
+    z-index: 100;
+}
+
+/* Logo */
+.logo {
+    background: linear-gradient(45deg, #0ea5e9, #22c55e);
+    color: white;
+    padding: 10px 20px;
+    border-radius: 10px;
+    font-weight: bold;
+    font-size: 24px;
+    box-shadow: 0 4px 15px rgba(14, 165, 233, 0.4);
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    transition: 0.3s;
+}
+
+.logo:hover {
+    transform: translateY(-3px);
+}
+
+/* Navigation desktop */
+.navbar__nav {
+    display: flex;
+    gap: 10px;
+}
+
+/* Liens de navigation */
+.navbar__nav .nav-link {
+    color: white;
+    text-decoration: none;
+    padding: 12px 25px;
+    border-radius: 8px;
+    font-weight: 600;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    transition: 0.3s;
+}
+
+.navbar__nav .nav-link:hover {
+    background: rgba(255, 255, 255, 0.1);
+    transform: translateY(-2px);
+}
+
+.navbar__nav .nav-link.active {
+    background: linear-gradient(45deg, #0ea5e9, #22c55e);
+    box-shadow: 0 4px 15px rgba(14, 165, 233, 0.4);
+}
+
+/* ===================================
+   NOTIFICATIONS TOAST
+   Messages qui apparaissent en haut
+=================================== */
+.toast-container {
+    position: fixed;
+    top: 90px;
+    right: 20px;
+    z-index: 10000;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+/* Chaque notification */
+.toast {
+    background: white;
+    color: #333;
+    padding: 20px 25px;
+    border-radius: 12px;
+    box-shadow: 0 5px 25px rgba(0, 0, 0, 0.3);
+    min-width: 300px;
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    border-left: 5px solid;
+    animation: slideInToast 0.4s;
+}
+
+/* Animation d'apparition */
+@keyframes slideInToast {
+    from {
+        opacity: 0;
+        transform: translateX(100%);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+/* Couleurs selon le type */
+.toast.success {
+    border-left-color: #28a745;
+}
+
+.toast.error {
+    border-left-color: #dc3545;
+}
+
+.toast.info {
+    border-left-color: #17a2b8;
+}
+
+.toast-icon {
+    font-size: 24px;
+}
+
+.toast.success .toast-icon {
+    color: #28a745;
+}
+
+.toast.error .toast-icon {
+    color: #dc3545;
+}
+
+.toast.info .toast-icon {
+    color: #17a2b8;
+}
+
+/* ===================================
+   PAGES (sections cachées/visibles)
+=================================== */
+.page {
+    display: none;
+    /* Cachées par défaut */
+    max-width: 1200px;
+    margin: 40px auto;
+    padding: 40px 20px;
+    background: white;
+    border-radius: 30px;
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+    animation: fadeIn 0.6s;
+}
+
+/* La page active est visible */
+.page.active {
+    display: block;
+}
+
+/* Animation d'apparition */
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Page convertisseur a un style différent */
+#page-convertisseur {
+    background: linear-gradient(135deg, rgba(10, 31, 68, 0.9), rgba(16, 46, 110, 0.9));
+    color: white;
+    text-align: center;
+    padding: 80px 20px;
+}
+
+/* En-tête de page */
+.page-header {
+    margin-bottom: 40px;
+}
+
+/* Titre de page */
+.page-title {
+    font-size: 42px;
+    margin-bottom: 15px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 15px;
+    flex-wrap: wrap;
+}
+
+/* Titre avec effet brillant pour convertisseur */
+#page-convertisseur .page-title {
+    background: linear-gradient(45deg, #fff, #0ea5e9);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+/* Sous-titre */
+.page-subtitle {
+    font-size: 18px;
+    opacity: 0.9;
+}
+
+/* ===================================
+   BOÎTE DU CONVERTISSEUR
+=================================== */
+.converter-box {
+    background: white;
+    color: #333;
+    max-width: 800px;
+    margin: auto;
+    padding: 40px;
+    border-radius: 20px;
+    box-shadow: 0 15px 50px rgba(0, 0, 0, 0.3);
+}
+
+/* ===================================
+   AFFICHAGE DU TAUX
+=================================== */
+.rate-display {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    color: white;
+    padding: 20px;
+    border-radius: 15px;
+    margin-bottom: 30px;
+    box-shadow: 0 5px 20px rgba(102, 126, 234, 0.3);
+    display: none;
+    /* Caché par défaut */
+}
+
+.rate-display h3 {
+    font-size: 16px;
+    margin-bottom: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+}
+
+.rate-value {
+    font-size: 28px;
+    font-weight: bold;
+}
+
+/* ===================================
+   FORMULAIRE DE CONVERSION
+=================================== */
+.form-row {
+    display: grid;
+    grid-template-columns: 2fr 1.5fr auto 1.5fr;
+    gap: 15px;
+    align-items: center;
+    margin-bottom: 25px;
+}
+
+/* Champs de saisie et sélecteurs */
+input,
+select {
+    width: 100%;
+    padding: 15px;
+    font-size: 18px;
+    border-radius: 12px;
+    border: 2px solid #e0e0e0;
+    background: #f9f9f9;
+    font-family: inherit;
+    transition: 0.3s;
+}
+
+/* Au focus (quand on clique dedans) */
+input:focus,
+select:focus {
+    outline: none;
+    border-color: #667eea;
+    box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
+    transform: translateY(-2px);
+}
+
+/* Enlever les flèches des input number */
+input[type="number"]::-webkit-inner-spin-button,
+input[type="number"]::-webkit-outer-spin-button {
+    -webkit-appearance: none;
+}
+
+/* ===================================
+   BOUTON D'ÉCHANGE
+=================================== */
+#swap-btn {
+    font-size: 24px;
+    padding: 15px;
+    cursor: pointer;
+    background: linear-gradient(45deg, #667eea, #764ba2);
+    border: none;
+    border-radius: 12px;
+    color: white;
+    min-width: 56px;
+    min-height: 56px;
+    transition: 0.3s;
+}
+
+#swap-btn:hover {
+    transform: rotate(180deg) scale(1.1);
+}
+
+/* ===================================
+   RÉSULTAT DE LA CONVERSION
+=================================== */
+.result {
+    margin-top: 30px;
+    padding: 25px;
+    background: linear-gradient(135deg, #e8f5e9, #c8e6c9);
+    border-radius: 15px;
+    font-size: 24px;
+    font-weight: bold;
+    color: #2e7d32;
+    display: none;
+    /* Caché par défaut */
+    box-shadow: 0 5px 20px rgba(46, 125, 50, 0.2);
+}
+
+/* Visible quand il a la classe 'show' */
+.result.show {
+    display: block;
+    animation: slideUp 0.5s;
+}
+
+@keyframes slideUp {
+    from {
+        opacity: 0;
+        transform: translateY(-20px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* ===================================
+   ANIMATION DE CHARGEMENT
+=================================== */
+.loading {
+    display: none;
+    /* Caché par défaut */
+    margin: 20px auto;
+    text-align: center;
+    font-size: 40px;
+    color: #667eea;
+}
+
+.loading.show {
+    display: block;
+}
+
+/* Rotation infinie */
+.loading i {
+    animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+    from {
+        transform: rotate(0deg);
+    }
+
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+/* ===================================
+   BOUTONS
+=================================== */
+.btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    padding: 18px 40px;
+    font-size: 18px;
+    font-weight: bold;
+    font-family: inherit;
+    border: none;
+    border-radius: 12px;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.btn:hover {
+    transform: translateY(-3px);
+}
+
+/* Bouton bleu principal */
+.btn-primary {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    color: white;
+    width: 100%;
+    margin-top: 25px;
+    box-shadow: 0 5px 20px rgba(102, 126, 234, 0.4);
+}
+
+.btn-primary:hover {
+    box-shadow: 0 8px 30px rgba(102, 126, 234, 0.6);
+}
+
+/* Bouton vert */
+.btn-success {
+    background: linear-gradient(135deg, #28a745, #218838);
+    color: white;
+    box-shadow: 0 4px 15px rgba(40, 167, 69, 0.3);
+    padding: 12px 25px;
+    font-size: 14px;
+}
+
+/* Bouton rouge */
+.btn-danger {
+    background: linear-gradient(135deg, #dc3545, #c82333);
+    color: white;
+    box-shadow: 0 4px 15px rgba(220, 53, 69, 0.3);
+    padding: 12px 25px;
+    font-size: 14px;
+}
+
+/* Bouton désactivé */
+.btn:disabled {
+    background: #ccc;
+    cursor: not-allowed;
+    transform: none;
+}
+
+/* ===================================
+   BARRE DE RECHERCHE
+=================================== */
+.search-box {
+    position: relative;
+    margin-bottom: 25px;
+}
+
+.search-box i {
+    position: absolute;
+    left: 15px;
+    top: 50%;
+    transform: translateY(-50%);
+    color: #999;
+    font-size: 18px;
+}
+
+.search-box input {
+    width: 100%;
+    padding: 15px 15px 15px 45px;
+}
+
+/* ===================================
+   BOUTONS D'ACTION
+=================================== */
+.action-buttons {
+    display: flex;
+    gap: 15px;
+    margin-bottom: 25px;
+    flex-wrap: wrap;
+}
+
+/* ===================================
+   LISTE DE L'HISTORIQUE
+=================================== */
+.history-list {
+    list-style: none;
+    max-height: 600px;
+    overflow-y: auto;
+}
+
+/* Personnalisation de la scrollbar */
+.history-list::-webkit-scrollbar {
+    width: 8px;
+}
+
+.history-list::-webkit-scrollbar-track {
+    background: #f1f1f1;
+    border-radius: 10px;
+}
+
+.history-list::-webkit-scrollbar-thumb {
+    background: linear-gradient(135deg, #667eea, #764ba2);
+    border-radius: 10px;
+}
+
+/* Message quand vide */
+.empty-message {
+    text-align: center;
+    color: #999;
+    padding: 60px 20px;
+    font-size: 18px;
+}
+
+/* Chaque élément de l'historique */
+.history-item {
+    padding: 20px;
+    border-bottom: 2px solid #f0f0f0;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    transition: 0.3s;
+}
+
+.history-item:hover {
+    background: linear-gradient(135deg, #f8f9ff, #f0f4ff);
+    transform: translateX(10px);
+    border-left: 4px solid #667eea;
+}
+
+.history-details {
+    flex: 1;
+    text-align: left;
+}
+
+.history-date {
+    color: #666;
+    font-size: 13px;
+    margin-bottom: 8px;
+    display: flex;
+    align-items: center;
+    gap: 5px;
+}
+
+.history-conversion {
+    font-weight: bold;
+    font-size: 18px;
+    color: #0a1f44;
+    margin-bottom: 5px;
+}
+
+.history-rate {
+    font-size: 14px;
+    color: #666;
+}
+
+/* ===================================
+   STATISTIQUES
+=================================== */
+.stats-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 25px;
+    margin-top: 30px;
+}
+
+/* Carte de statistique */
+.stat-card {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    color: white;
+    padding: 30px;
+    border-radius: 15px;
+    box-shadow: 0 5px 20px rgba(102, 126, 234, 0.3);
+    transition: 0.3s;
+}
+
+.stat-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 30px rgba(102, 126, 234, 0.5);
+}
+
+.stat-card h3 {
+    font-size: 16px;
+    margin-bottom: 15px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.stat-value {
+    font-size: 36px;
+    font-weight: bold;
+    margin-bottom: 10px;
+}
+
+.stat-small {
+    font-size: 18px;
+}
+
+.stat-label {
+    font-size: 14px;
+    opacity: 0.8;
+}
+
+/* ===================================
+   À PROPOS
+=================================== */
+.about-text {
+    margin-bottom: 40px;
+}
+
+.about-text p {
+    color: #495057;
+    line-height: 1.8;
+    font-size: 16px;
+    margin-bottom: 15px;
+}
+
+.features-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 20px;
+}
+
+.feature-card {
+    background: linear-gradient(135deg, #f8f9ff, #f0f4ff);
+    padding: 25px;
+    border-radius: 15px;
+    border-left: 4px solid #667eea;
+    transition: 0.3s;
+}
+
+.feature-card:hover {
+    transform: translateX(10px);
+    box-shadow: 0 5px 20px rgba(102, 126, 234, 0.2);
+}
+
+.feature-card h3 {
+    color: #0a1f44;
+    font-size: 18px;
+    margin-bottom: 10px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.feature-card p {
+    color: #495057;
+    font-size: 14px;
+}
+
+/* ===================================
+   PIED DE PAGE
+=================================== */
+.footer {
+    background: rgba(10, 31, 68, 0.95);
+    color: white;
+    text-align: center;
+    padding: 30px 20px;
+    margin-top: 50px;
+}
+
+.footer p {
+    margin: 10px 0;
+    opacity: 0.8;
+}
+
+.footer a {
+    color: #0ea5e9;
+    text-decoration: none;
+}
+
+.footer a:hover {
+    color: #22c55e;
+    text-decoration: underline;
+}
+
+/* ===================================
+   RESPONSIVE (Mobile)
+=================================== */
+
+/* Tablettes */
+@media (max-width: 1024px) {
+    .form-row {
+        grid-template-columns: 1fr;
+    }
+
+    #swap-btn {
+        transform: rotate(90deg);
+    }
+}
+
+/* Mobiles */
+@media (max-width: 768px) {
+
+    /* Afficher le bouton hamburger */
+    .menu-toggle {
+        display: flex;
+    }
+
+    /* Cacher la navigation desktop */
+    .navbar__nav {
+        display: none;
+    }
+
+    .navbar {
+        padding: 15px 20px;
+    }
+
+    .logo {
+        font-size: 20px;
+        padding: 8px 15px;
+    }
+
+    .page {
+        margin: 10px;
+        padding: 25px 15px;
+    }
+
+    #page-convertisseur {
+        padding: 40px 15px;
+    }
+
+    .page-title {
+        font-size: 28px;
+        flex-direction: column;
+    }
+
+    .converter-box {
+        padding: 20px;
+    }
+
+    .history-item {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .stats-grid,
+    .features-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .toast-container {
+        right: 10px;
+        left: 10px;
+    }
+
+    .toast {
+        min-width: auto;
+    }
+
+    .action-buttons {
+        flex-direction: column;
+    }
+
+    .btn-success,
+    .btn-danger {
+        width: 100%;
+    }
+}
+
+/* Très petits écrans */
+@media (max-width: 480px) {
+    .mobile-menu {
+        width: 100%;
+    }
+
+    .logo span {
+        display: none;
+    }
+}
+
+/* SWAP button - mobile */
+/* SWAP button - mobile */
+@media (max-width: 768px) {
+    #swap-btn {
+        width: 52px;
+        height: 52px;
+        margin: 12px auto;
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        transform: rotate(90deg);
+    }
+
+    #swap-btn i {
+        font-size: 22px;
+    }
+
+    #swap-btn:active {
+        transform: rotate(270deg) scale(0.9);
+    }
+}
